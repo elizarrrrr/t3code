@@ -71,6 +71,11 @@ export function sanitizeFeatureBranchName(raw: string): string {
   return sanitized.includes("/") ? sanitized : `feature/${sanitized}`;
 }
 
+/** Names a branch after a commit subject, where a slash is prose (`CI/CD`), not a namespace. */
+export function featureBranchNameFromCommitSubject(subject: string): string {
+  return sanitizeFeatureBranchName(subject.replaceAll("/", " "));
+}
+
 const AUTO_FEATURE_BRANCH_FALLBACK = "feature/update";
 
 // `base-N` is taken by any ref nested under it, so index those parents once instead of rescanning per suffix.
